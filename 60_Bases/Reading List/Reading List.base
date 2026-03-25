@@ -1,0 +1,18 @@
+filters:
+  and:
+    - categories.contains(link("Clippings"))
+    - tags.contains("article")
+properties:
+  file.name:
+    displayName: Title
+  created:
+    displayName: Created
+  tags:
+    displayName: Tags
+views:
+  - type: table
+    name: Reading Queue
+    order: [file.name, created, tags]
+    sort:
+      - property: created
+        direction: DESC
