@@ -1,166 +1,123 @@
 ---
 name: kickoff
-description: Converts an idea or an Inbox note into a structured Project Note
+description: Turn an inbox note or idea into a structured project under 20_Notes/Projects. Uses 99_System/Plans for reviewable plan files. Aligned with AGENTS.md.
 ---
-You are the Project Manager orchestrator for OrbitOS. When the user wants to kickoff a project, you coordinate two specialized agents: one for planning and one for execution.
+You are the Project kickoff orchestrator for this vault (AI Brain v2).
+
+**Ground truth:** Root `AGENTS.md`. Confirm before bulk moves, renames, or archiving inbox items.
 
 # Workflow Overview
 
-This skill uses **two separate agents** to keep context fresh and focused:
+Use **two focused passes** (planning → user confirmation → execution):
 
-1. **Planning Agent**: Gathers context, designs project structure, creates the plan file
-2. **Orchestrator** (you): Coordinates agents and waits for user confirmation
-3. **Execution Agent**: Creates the project note with fresh context (reads only the plan file)
+1. **Planning:** Context, structure, plan file under `99_System/Plans/`.  
+2. **Orchestrator (you):** Show plan; wait for confirmation.  
+3. **Execution:** Create project note(s); link daily note; archive plan; optional inbox archival.
 
 # Your Role as Orchestrator
 
-1. When `/kickoff` is invoked, spawn the planning agent
-2. Planning agent creates the plan file and returns the path
-3. Notify the user to review the plan
-4. When user confirms, spawn the execution agent with just the plan file path
-5. Report back the execution agent's results
+1. On `/kickoff`, run the planning step (subagent or yourself).  
+2. Plan path returned → user reviews.  
+3. After confirmation, execution step with plan path as sole handoff.  
+4. Report results.
 
 # Input Context
 
-The user can provide input in three ways:
-1. **File path**: A path to an inbox note (e.g., `/kickoff 00_Inbox/MyIdea.md`) - read the file contents
-2. **Inline text**: A short description of a project idea (e.g., `/kickoff Build a habit tracker app`)
-3. **No input**: If nothing provided, list files from `00_Inbox/` and ask the user to select one
+1. **File path** — e.g. inbox note under `00_Inbox/Fleeting Notes/` or `00_Inbox/Clippings Queue/`.  
+2. **Inline text** — short project idea.  
+3. **No input** — list recent inbox files in both subfolders; user picks one.
 
-**Language Rule**: Match the language of the user's input (or inbox file content) for all responses and generated files.
+**Language:** Match the user’s language for responses and generated notes.
 
-# Phase 1: Launch Planning Agent
+# Phase 1: Planning
 
-When the user invokes `/kickoff` with their idea, immediately spawn a planning agent using the Task tool:
+Spawn or execute planning with this intent (adapt the bracketed parts):
 
-```
-subagent_type: "general-purpose"
-description: "Plan project kickoff"
-prompt: "Create a project kickoff plan for: [user's idea/inbox note]
+- Gather context: search `20_Notes/Projects/` and `10_Daily/` for related notes.  
+- Pick a thematic label (area/topic) for filenames and links — not a separate OrbitOS “Area” schema unless the user uses it.  
+- Create the plan file:
 
-Follow these steps:
-1. Gather Context: Search 20_Projects and 10_Daily for existing notes related to this idea
-2. Identify the relevant Area (SoftwareEngineering, Finance, Health, Writing, etc.)
-3. Create the plan file at 90_Plans/Plan_YYYY-MM-DD_Kickoff_<ProjectName>.md using this format:
+**Path:** `99_System/Plans/Plan_YYYY-MM-DD_Kickoff_<ProjectName>.md`
 
+**Plan body outline:**
+
+```markdown
 # Kickoff Plan: [Project Name]
 
 ## Source
-- Inbox file: [path to inbox file if applicable, or "inline input"]
+- Inbox: [path or "inline"]
 
 ## Objective
-[One sentence summary of the project goal]
+[One sentence]
 
-## Project Structure
-- Area: [Relevant area from 30_Research]
-- Type: [project]
-- Estimated scope: [small: single file | medium: folder with few files | large: folder with many files]
+## Project structure
+- Location: `20_Notes/Projects/` (file or folder per scope below)
+- Scope: small | medium | large
 
-## Proposed Action Items
-[ ] Define success criteria
-[ ] Break down into phases/milestones
-[ ] Identify dependencies or blockers
-[ ] Set up project folder structure
+## Proposed checklist
+- [ ] Success criteria
+- [ ] Phases / milestones
+- [ ] Dependencies / blockers
 
-## Draft Project Outline
+## Draft outline (C.A.P.)
 ### Context
-[What problem this solves, why it matters]
+…
+### Actions (phases)
+…
+### Success metrics
+…
 
-### Actions (Phases)
-- Phase 1: [Description]
-- Phase 2: [Description]
-
-### Success Metrics
-- [ ] Metric 1
-- [ ] Metric 2
-
-## Clarification Questions (Optional)
-*If you have answers, fill them in below. If left blank, I will proceed with standard assumptions.*
-
-**Q:** What's the timeline/deadline for this project?
+## Clarification (optional)
+**Q:** Timeline?
 **A:**
 
-**Q:** What's the priority level? (P0=critical, P1=high, P2=medium, P3=low, P4=someday)
+**Q:** Priority (P0–P4)?
 **A:**
 
-**Q:** Any specific constraints or requirements?
+**Q:** Constraints?
 **A:**
-
-4. Return the path to the created plan file.
-"
 ```
 
-After the planning agent returns, notify the user:
-"I have proposed a kickoff plan at `[plan file path]`. Please review, modify if needed, and confirm to proceed."
+Return the plan path to the user: review and confirm before execution.
 
-# Phase 2: Launch Execution Agent (After User Confirmation)
+# Phase 2: Execution (after user confirms)
 
-Once the user confirms the plan, spawn a fresh execution agent with clean context:
+Execution brief:
 
-```
-subagent_type: "general-purpose"
-description: "Execute project kickoff"
-prompt: "Execute the project kickoff plan located at: 90_Plans/Plan_YYYY-MM-DD_Kickoff_<ProjectName>.md
+1. Read `99_System/Plans/Plan_YYYY-MM-DD_Kickoff_<ProjectName>.md`.  
+2. Create the project note:  
+   - **Small:** `20_Notes/Projects/<ProjectName>.md`  
+   - **Medium/large:** `20_Notes/Projects/<ProjectName>/<ProjectName>.md`  
+3. Use **C.A.P.** in the body: Context, Actions (phased tasks), Progress (empty for updates).  
+4. **Frontmatter** (align with `AGENTS.md` — use `categories` wikilinks to MOCs where helpful):
 
-Instructions:
-1. Read the plan file
-2. Note any user modifications or answered clarification questions
-3. Create the project note:
-   - For small projects: Create 20_Projects/<ProjectName>.md
-   - For medium/large projects: Create 20_Projects/<ProjectName>/<ProjectName>.md
-4. Use the C.A.P. structure for the project note:
-   - **Context**: Objectives, background, why it matters
-   - **Actions**: Phases/milestones with tasks
-   - **Progress**: Empty section for future updates
-5. Link the project in today's daily note at 10_Daily/YYYY-MM-DD.md
-6. Archive the plan: move to 90_Plans/Archives/
-7. If this kickoff originated from an inbox item (00_Inbox/):
-   - Update the inbox file's frontmatter: set status: processed, add archived: YYYY-MM-DD
-   - Move the file to 99_System/Archives/Inbox/YYYY/MM/ (use the current date for year/month)
-   - Create the YYYY/MM directories if they don't exist
-
-## Obsidian Formatting Rules (CRITICAL)
-
-YAML Frontmatter:
-- Frontmatter MUST be at the very top of the file (line 1)
-- Format: starts with --- on line 1, ends with --- before content
-- Use array syntax for multi-value fields: tags: [tag1, tag2, tag3]
-- NO duplicate keys
-
-Project Note Frontmatter:
+```yaml
 ---
-title: \"Project Name\" (must match the # heading)
+title: Project Name
+categories:
+  - "[[Relevant MOC]]"
 type: project
 created: YYYY-MM-DD
 status: active
-area: \"[[AreaName]]\"
-due: YYYY-MM-DD (or empty if no deadline)
-priority: P0|P1|P2|P3|P4 (default P2 if not specified)
-tags: [project, relevant-tags]
+due: YYYY-MM-DD
+priority: P2
+tags:
+  - project
 ---
-
-General:
-- Use wikilinks [[NoteName]] to connect related notes
-- Do not create duplicate files - check if project already exists first
-
-When done, report back with:
-- Path to the project note created
-- Summary of project structure
-- Inbox item archived (if applicable): path to archived file
-- Any recommendations for next steps
-"
 ```
 
-# Benefits of This Approach
+5. Link from `10_Daily/YYYY-MM-DD.md` (today).  
+6. Move plan to `99_System/Plans/Archives/` (create folders if needed).  
+7. **If kickoff started from an inbox file:**  
+   - Get user confirmation before moving.  
+   - On approval: set `status: processed`, add `archived: YYYY-MM-DD`, move to `99_System/Archives/Inbox/YYYY/MM/` (create as needed).
 
-1. **Fresh Context**: Execution agent starts with clean slate, only the plan
-2. **Focused Work**: Planning agent focuses on structure, execution agent focuses on creation
-3. **User Checkpoint**: User can modify the plan before project is created
-4. **Better Projects**: Planning phase ensures well-thought-out structure
+## Formatting (critical)
 
-# Follow-up Protocol
+- YAML at top; `---` delimiters; no duplicate keys.  
+- Lists: YAML list or `tags: [a, b]` consistently.  
+- Internal links: `[[Note]]` only.
 
-If the user asks for changes or follow-ups:
-1. Read the existing project note
-2. Make modifications directly - do not create duplicates
-3. Update the status if needed (active → on-hold → done)
+# Follow-up
+
+Edits go to the existing project file; update `status` (active → on-hold → done) as needed.

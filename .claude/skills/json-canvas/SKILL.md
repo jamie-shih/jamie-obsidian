@@ -6,6 +6,8 @@ description: Create and edit JSON Canvas files (.canvas) with nodes, edges, grou
 
 This skill enables skills-compatible agents to create and edit valid JSON Canvas files (`.canvas`) used in Obsidian and other applications.
 
+**This vault (AI Brain v2):** New canvases usually belong in `30_Research/Canvases/` per root `AGENTS.md`. Use vault-relative paths in `file` nodes (e.g. `20_Notes/…`, `30_Research/…`, `Attachments/…`).
+
 ## Overview
 
 JSON Canvas is an open file format for infinite canvas data. Canvas files use the `.canvas` extension and contain valid JSON following the [JSON Canvas Spec 1.0](https://jsoncanvas.org/spec/1.0/).
@@ -96,7 +98,7 @@ File nodes reference files or attachments (images, videos, PDFs, notes, etc.).
   "y": 400,
   "width": 400,
   "height": 300,
-  "file": "Notes/Project Overview.md",
+  "file": "20_Notes/Projects/Project Overview.md",
   "subpath": "#Implementation"
 }
 ```
@@ -400,7 +402,7 @@ Note: Specific color values for presets are intentionally undefined, allowing ap
       "y": 0,
       "width": 250,
       "height": 150,
-      "file": "Literature/Paper A.pdf"
+      "file": "Attachments/Paper A.pdf"
     },
     {
       "id": "3a4b5c6d7e8f9a0b",
@@ -409,7 +411,7 @@ Note: Specific color values for presets are intentionally undefined, allowing ap
       "y": 200,
       "width": 250,
       "height": 150,
-      "file": "Notes/Meeting Notes.md",
+      "file": "30_Research/Active/Meeting Notes.md",
       "subpath": "#Key Insights"
     },
     {

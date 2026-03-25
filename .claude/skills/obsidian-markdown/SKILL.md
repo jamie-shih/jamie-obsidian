@@ -14,6 +14,15 @@ Obsidian uses a combination of Markdown flavors:
 - [LaTeX](https://www.latex-project.org/) for math
 - Obsidian-specific extensions (wikilinks, callouts, embeds, etc.)
 
+## This vault (AI Brain v2)
+
+When editing **this** repository, follow root **`AGENTS.md`** in addition to general Obsidian rules:
+
+- **Internal links:** use `[[wikilinks]]` only — do not use `[text](path-to-note.md)` for vault targets.
+- **Frontmatter:** `categories` as `"[[MOC name]]"` lists; `created: YYYY-MM-DD` unquoted; tags without `#`; match existing property names.
+- **Folders:** e.g. `10_Daily/`, `20_Notes/Concepts/`, `20_Notes/Projects/`, `30_Research/Active/`, `40_Resources/`, `60_Bases/`, `99_System/`.
+- **Confirmation:** ask before bulk moves, renames, many new notes, or inbox exports — see AGENTS.md.
+
 ## Basic Formatting
 
 ### Paragraphs and Line Breaks
@@ -116,6 +125,8 @@ For lists and quotes, add the block ID on a separate line:
 ```
 
 Note: Spaces must be URL-encoded as `%20` in Markdown links.
+
+**This vault:** Prefer `[[Note Name]]` for internal notes; reserve `[text](url)` for **external** URLs (and similar), per `AGENTS.md`.
 
 ## Embeds
 

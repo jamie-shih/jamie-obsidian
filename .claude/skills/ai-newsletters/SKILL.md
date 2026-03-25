@@ -1,55 +1,48 @@
 ---
 name: ai-newsletters
-description: Curate AI newsletter content with smart deduplication and ranking. Use when user invokes /ai-newsletters or when /start-my-day needs newsletter content.
+description: Curate AI newsletters into daily digests under 40_Resources/Sources/Newsletters. Use for /ai-newsletters or /start-my-day.
 ---
-# AI Newsletter Curation
+# AI newsletter curation
 
 Fetch, deduplicate, and rank AI newsletter content into a daily digest.
 
-## RSS Sources
+**Vault paths:** Save under `40_Resources/Sources/Newsletters/YYYY-MM/` (see `AGENTS.md` — curated material belongs under `40_Resources/Sources/`).
 
-- **TLDR AI**: `https://bullrich.dev/tldr-rss/ai.rss`
-- **The Rundown AI**: `https://rss.beehiiv.com/feeds/2R3C6Bt5wj.xml`
+## RSS sources
+
+- **TLDR AI:** `https://bullrich.dev/tldr-rss/ai.rss`
+- **The Rundown AI:** `https://rss.beehiiv.com/feeds/2R3C6Bt5wj.xml`
 
 ## Workflow
 
-1. **Check cache**: Look for `50_Resources/NewsLetter/YYYY-MM/YYYY-MM-DD-Digest.md`. If exists with today's date, return cached content.
+1. **Cache:** If `40_Resources/Sources/Newsletters/YYYY-MM/YYYY-MM-DD-Digest.md` exists for today, reuse or refresh only if the user asks.
 
-2. **Fetch feeds**: Use WebFetch on both RSS URLs. Extract title, link, pubDate, description for each item.
+2. **Fetch:** WebFetch both feeds; collect title, link, pubDate, description.
 
-3. **Deduplicate**: Merge items with similar titles (80%+ word overlap). Keep longer description, track both sources.
+3. **Deduplicate:** Merge near-duplicate titles (~80%+ token overlap); keep richer description; note both sources.
 
-4. **Rank items** by:
-   - AI relevance (LLM, GPT, Claude, agents, ML keywords)
-   - Productivity relevance (workflow, automation, tools, PKM)
-   - Recency (newer = higher)
-   - Novelty (check recent archives, penalize repeats)
+4. **Rank** by AI/productivity relevance, recency, and novelty vs recent digests.
 
-5. **Generate digest**: See [TEMPLATE.md](TEMPLATE.md) for format. Include:
-   - Top Picks (3-5 highest scoring) with content creation angles
-   - AI Trends section
-   - Productivity Tools section
-   - Stats footer
+5. **Write digest:** See [TEMPLATE.md](TEMPLATE.md).
 
-6. **Save files**:
-   - `50_Resources/NewsLetter/YYYY-MM/YYYY-MM-DD-Digest.md` (curated)
-   - `50_Resources/NewsLetter/YYYY-MM/Raw/YYYY-MM-DD_TLDR-AI-Raw.md`
-   - `50_Resources/NewsLetter/YYYY-MM/Raw/YYYY-MM-DD_Rundown-AI-Raw.md`
+6. **Save files**
 
-## Output Format
+   - `40_Resources/Sources/Newsletters/YYYY-MM/YYYY-MM-DD-Digest.md`  
+   - `40_Resources/Sources/Newsletters/YYYY-MM/Raw/YYYY-MM-DD_TLDR-AI-Raw.md`  
+   - `40_Resources/Sources/Newsletters/YYYY-MM/Raw/YYYY-MM-DD_Rundown-AI-Raw.md`
 
-**Manual invocation**: Display full digest with all sections.
+## Output format
 
-**From /start-my-day**: Return condensed list:
-```
-**Content Opportunities (5):**
-- [Title] - [Angle]
-...
-Full digest: [[YYYY-MM-DD-Digest]]
-```
+**Manual:** Full digest.
 
-## Error Handling
+**From /start-my-day:** Condensed list + wikilink to full digest, e.g. `[[40_Resources/Sources/Newsletters/YYYY-MM-DD-Digest]]` or full path if filenames collide.
 
-- One feed down: Continue with other, note in digest
-- Both down: Use yesterday's archive with warning
-- Empty feeds: Create minimal digest noting "No new items"
+## Error handling
+
+- One feed down: continue; note in digest.  
+- Both down: offer yesterday’s file with a warning.  
+- Empty feeds: minimal digest stating no new items.
+
+## Frontmatter note
+
+Use `AGENTS.md`: `created: YYYY-MM-DD` without quotes; optional `categories` wikilinks if you add these notes to a MOC.

@@ -483,7 +483,7 @@ views:
 ```yaml
 filters:
   and:
-    - file.inFolder("Projects")
+    - file.inFolder("20_Notes/Projects")
     - 'file.ext == "md"'
 
 formulas:
@@ -525,7 +525,7 @@ views:
 ```yaml
 filters:
   and:
-    - file.inFolder("Daily Notes")
+    - file.inFolder("10_Daily")
     - '/^\d{4}-\d{2}-\d{2}$/.matches(file.basename)'
 
 formulas:
@@ -559,6 +559,8 @@ Embed in Markdown files:
 <!-- Specific view -->
 ![[MyBase.base#View Name]]
 ```
+
+**This vault:** `.base` files live in `60_Bases/`; embed from notes with `![[Name.base]]` per `AGENTS.md`.
 
 ## YAML Quoting Rules
 

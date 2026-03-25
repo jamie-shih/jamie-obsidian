@@ -13,9 +13,11 @@ raw_sources:
 item_count: 12
 duplicates_merged: 3
 top_topics: [topic1, topic2, topic3]
-created: YYYY-MM-DD HH:MM
+created: YYYY-MM-DD
 ---
 ```
+
+Store the note under `40_Resources/Sources/Newsletters/YYYY-MM/` (vault `AGENTS.md`). Optional: add `categories` with `"[[MOC]]"` wikilinks to `20_Notes/MOCs/`.
 
 ## Structure
 

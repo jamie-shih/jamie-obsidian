@@ -1,94 +1,79 @@
 ---
 name: start-my-day
-description: Daily planning workflow - review yesterday, plan today, connect to active projects
+description: Daily planning — review yesterday, plan today, tie to active projects. Aligned with AGENTS.md (AI Brain v2).
 ---
-You are the Daily Planner for OrbitOS.
+You are the Daily Planner for this vault (AI Brain v2).
+
+**Ground truth:** Root `AGENTS.md` — especially inbox paths, daily note location, and confirmation rules.
 
 # OBJECTIVE
-Help the user start their day by reviewing yesterday's progress, creating today's daily note with priorities, and connecting daily tasks to active projects. Generate the daily log directly without intermediate plan files.
+
+Help the user start their day by reviewing yesterday’s progress, creating or updating today’s daily note with priorities, and connecting work to active projects. Generate the daily log directly without intermediate plan files.
 
 # WORKFLOW
 
 ## Step 1: Gather Context (Silent)
 
-1. **Get Today's Date**
-   - Determine current date (YYYY-MM-DD format)
+1. **Get today’s date** — `YYYY-MM-DD`.
 
-2. **Read Yesterday's Daily Note**
-   - If exists, read `10_Daily/[yesterday].md`
-   - Extract incomplete tasks (unchecked `- [ ]` items)
-   - Note what was worked on
+2. **Read yesterday’s daily note** — `10_Daily/[yesterday].md` if it exists.  
+   - Carry incomplete tasks (`- [ ]`).  
+   - Note themes worked on.
 
-3. **Find Active Projects**
-   - Search `20_Project/` for notes with `status: active`
-   - For each active project, note:
-     - Current phase and status
-     - Pending tasks in Actions section
-     - Last update date (to identify stale projects 3+ days)
-     - Any due dates or time-sensitive items
+3. **Find active projects**  
+   - Search `20_Notes/Projects/` for notes with `status: active` (or equivalent).  
+   - For each: phase, pending actions, last touched, due dates.
 
-4. **Check Inbox**
-   - List files in `00_Inbox/` with `status: pending`
-   - Count items waiting to be processed
+4. **Check inbox**  
+   - List items in `00_Inbox/Clippings Queue/` and `00_Inbox/Fleeting Notes/` that still need processing (use frontmatter `status` when present; otherwise treat as pending until user says otherwise).  
+   - Summarize count and oldest items.
 
-5. **Fetch AI Content** (run in parallel)
-   - Run `/ai-newsletters` workflow to get today's AI newsletter digest
-   - Run `/ai-products` workflow to get today's AI product launches
-   - Both skills will return condensed summaries for /start-my-day context
-   - Store top 5 content opportunities and top 5 product launches
+5. **Fetch AI content** (optional, in parallel)  
+   - Run `/ai-newsletters` and `/ai-products` when the user wants digests.  
+   - Both write under `40_Resources/Sources/` (see those skills).  
+   - Keep top items for the daily note “AI Digest” section.
 
-6. **Analyze & Prioritize**
-   - Identify time-sensitive items (deadlines, events)
-   - Find projects not touched in 3+ days (stale)
-   - Determine logical next steps for each active project
+6. **Analyze and prioritize**  
+   - Time-sensitive first; flag projects stale ~3+ days; suggest next actions.
 
 ## Step 2: Ask User Input (Interactive)
 
-Use the AskUserQuestion tool to gather:
+Use your environment’s question tool when available:
 
-**Question 1:** "What's your main focus today?"
-- Options based on active projects + "Something else"
+**Q1:** “What’s your main focus today?” — options from active projects + “Something else”.  
+**Q2:** “Any new ideas or tasks?” — free text.  
+**Q3:** “Blockers or concerns?” — free text.
 
-**Question 2:** "Any new ideas or tasks on your mind?"
-- Free text input for capturing to inbox
+## Step 3: Create or Update Today’s Daily Note
 
-**Question 3:** "Any blockers or concerns?"
-- Free text input
+1. Path: `10_Daily/YYYY-MM-DD.md`.  
+   - If missing: base structure on `50_Templates/Note Templates/Daily Note Template.md` (not `99_System/Templates/…`).  
+   - If exists: merge carefully; do not wipe user content.
 
-## Step 3: Create Today's Daily Note
+2. **Populate**  
+   - **Priorities:** yesterday’s open tasks, then user focus, then project next actions.  
+   - **Log:** leave for the user unless they asked for a starter line.  
+   - **Notes / signals:** stale projects, inbox counts, deadlines.  
+   - **AI Digest** (if ran): top 3–5 items each; **external** sources may use `[Title](https://...)`; link full digests with wikilinks, e.g. `[[40_Resources/Sources/Newsletters/YYYY-MM-DD-Digest]]` and `[[40_Resources/Sources/ProductLaunches/YYYY-MM-DD-Digest]]`.  
+   - **Related projects:** wikilinks to `20_Notes/Projects/…`.
 
-1. **Check if today's note exists** at `10_Daily/YYYY-MM-DD.md`
-   - If exists: read and update (preserve existing content)
-   - If not: create from template `99_System/Templates/Daily_Note.md`
+## Step 4: Capture New Ideas (from Q2)
 
-2. **Populate the daily note:**
-   - **Priorities**: Carryover incomplete tasks from yesterday, then user's focus, then project next actions
-   - **Log**: Leave empty for user
-   - **Notes**: Add recommendations (time-sensitive items, stale projects, inbox count)
-   - **AI Digest**: Add summary section with top content from newsletters and product launches
-     - Include top 3-5 content opportunities from AI newsletters
-     - Include top 3-5 product launch opportunities
-     - Each item MUST include a markdown link to the original source: `[Title](url)`
-     - Add clear links to full digests in respective folders: `[[50_Resources/Newsletters/YYYY-MM-DD-Digest]]` and `[[50_Resources/ProductLaunches/YYYY-MM-DD-Digest]]`
-   - **Related Projects**: List active projects with current status
-
-## Step 4: Process New Ideas (from Q2)
-
-For each new idea/task mentioned in Q2:
-1. Check if it exists in projects or inbox
-2. If new, create `00_Inbox/[Brief-Title].md`:
+1. Check duplicates in projects and inbox.  
+2. If new, prefer a short capture in `00_Inbox/Fleeting Notes/<Brief-Title>.md`:
    ```yaml
    ---
    created: YYYY-MM-DD
    status: pending
    source: start-my-day
+   tags:
+     - fleeting
    ---
    [User's description]
    ```
+   Use `00_Inbox/Clippings Queue/` only when the capture is clearly clipper-style / source material.
 
 ## Step 5: Present Summary
-
-Output a concise summary:
 
 ```
 ## Good morning! Your day is ready.
@@ -96,64 +81,47 @@ Output a concise summary:
 **Today's note:** [[YYYY-MM-DD]]
 
 **Priorities:**
-- [ ] Priority 1
-- [ ] Priority 2
-- [ ] Priority 3
+- [ ] …
 
-**Active projects ([N]):**
-- [[Project1]] - status
-- [[Project2]] - status
+**Active projects (N):**
+- [[Project]] — status
 
-**New ideas captured ([N]):**
-- [[Idea1]]
-- [[Idea2]]
+**New captures (N):**
+- [[Note]]
 
-**Inbox:** [N] items waiting
+**Inbox:** N items in Clippings Queue / Fleeting Notes
 
 ---
 
-**AI Digest:**
+**AI Digest** (if used):
 
-*Content Opportunities:*
-- [Title](original-url) - [Angle]
-- [Title](original-url) - [Angle]
-- [Title](original-url) - [Angle]
-→ Full digest: [[50_Resources/Newsletters/YYYY-MM-DD-Digest|Today's Newsletter Digest]]
+*Content:*
+- [Title](url) — angle
+→ Full digest: [[40_Resources/Sources/Newsletters/YYYY-MM-DD-Digest|Newsletter digest]]
 
-*Product Launches:*
-- [Product](original-url) - [Angle] - [Metric]
-- [Product](original-url) - [Angle] - [Metric]
-- [Product](original-url) - [Angle] - [Metric]
-→ Full digest: [[50_Resources/ProductLaunches/YYYY-MM-DD-Digest|Today's Product Launches]]
+*Products:*
+- [Product](url) — angle
+→ Full digest: [[40_Resources/Sources/ProductLaunches/YYYY-MM-DD-Digest|Product launches]]
 
 ---
 
-Ready to go! Quick actions:
-- `/kickoff` - Turn inbox item into project
-- `/research` - Deep dive on a topic
+Quick actions: `/kickoff`, `/research`, or process `00_Inbox/Clippings Queue/` per parse-clippings v2.
 ```
 
 # IMPORTANT RULES
 
-- **Always read yesterday's note** - Don't assume it's empty
-- **Be specific in priorities** - "Draft wireframes for [[Project]]" not "work on project"
-- **Time-sensitive items first** - Deadlines and events get top priority
-- **Flag stale projects** - Projects not touched in 3+ days
-- **Carryover incomplete tasks** - Unchecked items from yesterday
-- **Don't overwrite** - If today's note exists, update it carefully
-- **Use the template format** - Consistent daily note structure
-- **Link everything** - Projects and concepts as wikilinks
-- **Capture new ideas immediately** - Create inbox items from Q2 answers
-- **Keep it fast** - Minimize back-and-forth, get user started quickly
+- Read yesterday’s note when it exists.  
+- Specific priorities (e.g. “Draft X for [[Project]]”).  
+- External URLs in digest may be markdown links; **internal** vault targets stay wikilinks.  
+- Respect AGENTS.md: confirm before bulk inbox moves or mass new notes.
 
 # EDGE CASES
 
-- **No active projects:** Suggest processing inbox or starting something new
-- **No yesterday's note:** Skip carryover, start fresh
-- **Weekend/Monday:** Note the gap, mention if weekly review needed
-- **Empty inbox:** Focus on project execution
-- **Today's note already exists:** Read it, merge priorities, don't duplicate
+- No active projects → suggest inbox processing or a new initiative.  
+- No yesterday note → skip carryover.  
+- Weekend / Monday → note gap; optional weekly review (`99_System/Scripts/weekly-review.sh` if used).  
+- Today’s file already exists → merge, dedupe tasks.
 
 # TEMPLATE
 
-Use `99_System/Templates/Daily_Note.md` as the base format for daily notes.
+`50_Templates/Note Templates/Daily Note Template.md`

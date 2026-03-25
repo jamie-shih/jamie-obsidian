@@ -14,9 +14,11 @@ raw_sources:
 product_count: 15
 duplicates_merged: 5
 top_categories: [LLM Tools, Developer Tools, Automation]
-created: YYYY-MM-DD HH:MM
+created: YYYY-MM-DD
 ---
 ```
+
+Store under `40_Resources/Sources/ProductLaunches/YYYY-MM/`. Optional `categories` per `AGENTS.md`.
 
 ## Structure
 
