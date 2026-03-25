@@ -1,0 +1,17 @@
+filters:
+  and:
+    - file.path.contains("20_Notes/Topics")
+properties:
+  file.name:
+    displayName: Topic
+  created:
+    displayName: Created
+  tags:
+    displayName: Tags
+views:
+  - type: table
+    name: Topics
+    order: [file.name, created, tags]
+    sort:
+      - property: file.name
+        direction: ASC
