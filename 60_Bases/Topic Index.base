@@ -1,0 +1,21 @@
+filters:
+  and:
+    - file.path.contains("20_Notes/Topics")
+    - '!file.name.contains("Template")'
+properties:
+  file.name:
+    displayName: Topic
+  note.categories:
+    displayName: Categories
+  note.tags:
+    displayName: Tags
+views:
+  - type: table
+    name: Topics
+    order:
+      - file.name
+      - categories
+      - tags
+    sort:
+      - property: file.name
+        direction: ASC

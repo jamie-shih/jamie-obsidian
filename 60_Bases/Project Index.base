@@ -1,0 +1,21 @@
+filters:
+  and:
+    - file.path.contains("20_Notes/Projects")
+    - '!file.name.contains("Template")'
+properties:
+  file.name:
+    displayName: Project
+  note.status:
+    displayName: Status
+  note.url:
+    displayName: URL
+views:
+  - type: table
+    name: Projects
+    order:
+      - file.name
+      - status
+      - url
+    sort:
+      - property: file.name
+        direction: ASC

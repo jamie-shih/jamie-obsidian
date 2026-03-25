@@ -1,0 +1,24 @@
+filters:
+  and:
+    - tags.contains("reading")
+    - '!file.name.contains("Template")'
+properties:
+  file.name:
+    displayName: Title
+  note.url:
+    displayName: Source
+  note.status:
+    displayName: Status
+  note.topics:
+    displayName: Topics
+views:
+  - type: table
+    name: Queue
+    order:
+      - file.name
+      - url
+      - status
+      - topics
+    sort:
+      - property: file.name
+        direction: ASC

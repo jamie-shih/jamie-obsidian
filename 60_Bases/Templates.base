@@ -1,6 +1,6 @@
 filters:
   and:
-    - file.path.contains("/Templates")
+    - file.path.contains("50_Templates")
 views:
   - type: table
     name: Table
