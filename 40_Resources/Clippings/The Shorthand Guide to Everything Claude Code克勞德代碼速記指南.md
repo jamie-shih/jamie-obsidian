@@ -2,11 +2,13 @@
 title: "The Shorthand Guide to Everything Claude Code克勞德代碼速記指南"
 categories:
   - "[[Clippings]]"
+type: clipping
+source: web
 tags:
   - clippings
 author:
   - "[[affaanmustafa]]"
-url: "https://x.com/affaanmustafa/status/2012378465664745795"
+url: https://x.com/affaanmustafa/status/2012378465664745795
 created: 2026-03-12
 published: 2025-09-16
 topics:
@@ -14,7 +16,7 @@ topics:
   - "[[AI Agents]]"
   - "[[Context Management]]"
   - "[[LLM]]"
-status: inbox
+status: archive
 ---
 Here's my complete setup after 10 months of daily use: skills, hooks, subagents, MCPs, plugins, and what actually works.這是我經過 10 個月的日常使用後的完整設定：技能、鉤子、子代理、MCP、插件以及實際有效的功能。
 
@@ -455,3 +457,14 @@ example statusline in my Mac root directory我的 Mac 根目錄中的範例狀�
 \- \[[MCP Overview](https://code.claude.com/docs/en/mcp-overview)\]- \[ [MCP 概述](https://code.claude.com/docs/en/mcp-overview) \]
 
 **Note**: This is a subset of detail. I might make more posts on specifics if people are interested.**註** ：這只是部分細節。如果大家有興趣，我可能會發布更多具體內容。
+
+## Synthesis
+
+- [[Claude Code shorthand setup]]
+
+## Related in vault
+
+- [[Clippings]]
+- [[The Longform Guide to Everything Claude Code克勞德代碼全攻略長篇指南]]
+- [[AI Agents]]
+- [[AGENTS]]

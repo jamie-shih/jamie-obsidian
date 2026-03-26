@@ -1,22 +1,23 @@
 ---
-title: "OpenAI vs Anthropic Skill-Creator"
+title: OpenAI vs Anthropic Skill-Creator
 categories:
   - "[[Clippings]]"
+type: clipping
+source: web
 tags:
   - clippings
   - chatgpt
   - conversation
 author:
   - "[[ChatGPT]]"
-url: "https://chatgpt.com/c/69ae76a1-9ff8-8320-a807-11574aa937cb"
+url: https://chatgpt.com/c/69ae76a1-9ff8-8320-a807-11574aa937cb
 created: 2026-03-10
-published:
-description: "ChatGPT conversation comparing OpenAI and Anthropic skill-creator repositories"
+description: ChatGPT conversation comparing OpenAI and Anthropic skill-creator repositories
 topics:
   - "[[AI Agents]]"
   - "[[LLM]]"
   - "[[Evaluation]]"
-status: inbox
+status: archive
 ---
 ### You::
 
@@ -975,3 +976,14 @@ When invoked, follow this order:
 	让 skill-creator 每次产出都长得稳定。
 
 如果你愿意，我下一步就可以直接把这份纲要**扩写成一版完整可用的 `SKILL.md` 初稿**。
+
+## Synthesis
+
+- [[OpenAI and Anthropic skill-creator compared]]
+
+## Related in vault
+
+- [[Clippings]]
+- [[AI Agents]]
+- [[SKILL.md Template]]
+- [[AGENTS]]

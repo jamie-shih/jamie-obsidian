@@ -2,11 +2,13 @@
 title: "Claude + Obsidian: The Memory Stack That Compounds"
 categories:
   - "[[Clippings]]"
+type: clipping
+source: web
 tags:
   - clippings
 author:
   - "[[nyk_builderz]]"
-url: "https://x.com/nyk_builderz/status/2030904887186514336"
+url: https://x.com/nyk_builderz/status/2030904887186514336
 created: 2026-03-13
 published: 2026-03-09
 topics:
@@ -15,7 +17,7 @@ topics:
   - "[[Obsidian]]"
   - "[[Memory Systems]]"
   - "[[Claude Code]]"
-status: inbox
+status: archive
 ---
 Teams burn 30-40 minutes per Claude session re-explaining what they already knew yesterday. That's a full workday per week lost to repetition.
 
@@ -294,3 +296,13 @@ The best context window in the world can't replace a system that compounds what 
 Your AI is already a graph traverser. The question is whether you gave it a graph worth traversing.
 
 What's your memory stack? Drop your setup below 👇
+
+## Synthesis
+
+- [[Claude Obsidian memory stack synthesis]]
+
+## Related in vault
+
+- [[Clippings]]
+- [[AI Memory Systems]]
+- [[AGENTS]]

@@ -2,11 +2,13 @@
 title: "The Longform Guide to Everything Claude Code克勞德代碼全攻略長篇指南"
 categories:
   - "[[Clippings]]"
+type: clipping
+source: web
 tags:
   - clippings
 author:
   - "[[affaanmustafa]]"
-url: "https://x.com/affaanmustafa/status/2014040193557471352"
+url: https://x.com/affaanmustafa/status/2014040193557471352
 created: 2026-03-12
 published: 2026-01-17
 topics:
@@ -14,7 +16,7 @@ topics:
   - "[[AI Agents]]"
   - "[[Context Management]]"
   - "[[LLM]]"
-status: inbox
+status: archive
 ---
 In "The Shorthand Guide to Everything Claude Code", I covered the foundational setup: skills and commands, hooks, subagents, MCPs, plugins, and the configuration patterns that form the backbone of an effective Claude Code workflow. Its a setup guide and the base infrastructure.在《Claude Code 速成指南》中，我介紹了基礎設定：技能和命令、鉤子、子代理、MCP、插件以及構成高效 Claude Code 工作流程核心的配置模式。這是一份設定指南和基礎架構。
 
@@ -749,3 +751,14 @@ I'll see what I can do.我看看我能做些什麼。
 \- \[RLanceMartin: Session Reflection Pattern\]([https://rlancemartin.github.io/2025/12/01/claude\_diary/](https://rlancemartin.github.io/2025/12/01/claude_diary/))
 
 \- [@alexhillman](https://x.com/@alexhillman): Self-Improving Memory System
+
+## Synthesis
+
+- [[Claude Code longform practices]]
+
+## Related in vault
+
+- [[Clippings]]
+- [[The Shorthand Guide to Everything Claude Code克勞德代碼速記指南]]
+- [[AI Agents]]
+- [[AGENTS]]

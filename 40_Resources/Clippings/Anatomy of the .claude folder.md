@@ -1,13 +1,20 @@
 ---
 title: "Anatomy of the .claude/ folder"
-source: "https://x.com/akshay_pachaar/status/2035341800739877091"
+categories:
+  - "[[Clippings]]"
+type: clipping
+source: web
 author:
   - "[[Akshay 🚀]]"
+url: https://x.com/akshay_pachaar/status/2035341800739877091
 published: 2026-03-21
 created: 2026-03-24
-description:
+topics:
+  - "[[Claude Code]]"
+  - "[[AI Agents]]"
 tags:
-  - "clippings"
+  - clippings
+status: archive
 ---
 **A complete guide to CLAUDE.md, custom commands, skills, agents, and permissions, and how to set them up properly.**
 
@@ -417,3 +424,13 @@ If you enjoyed reading this.
 Find me → [@akshay\_pachaar](https://x.com/@akshay_pachaar) ✔️
 
 Every day, I share tutorials and insights on AI, Machine Learning and vibe coding best practices.
+
+## Synthesis
+
+- [[Claude folder anatomy synthesis]]
+
+## Related in vault
+
+- [[Clippings]]
+- [[The Shorthand Guide to Everything Claude Code克勞德代碼速記指南]]
+- [[AGENTS]]

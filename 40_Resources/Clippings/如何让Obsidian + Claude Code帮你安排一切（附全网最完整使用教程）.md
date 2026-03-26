@@ -1,13 +1,21 @@
 ---
-title: "如何让Obsidian + Claude Code帮你安排一切（附全网最完整使用教程）"
-source: "https://x.com/imaxichuhai/status/2021482691208614317"
+title: 如何让Obsidian + Claude Code帮你安排一切（附全网最完整使用教程）
+categories:
+  - "[[Clippings]]"
+type: clipping
+source: web
 author:
   - "[[阿西_出海（2.0版）]]"
+url: https://x.com/imaxichuhai/status/2021482691208614317
 published: 2026-02-11
 created: 2026-03-17
-description:
+topics:
+  - "[[Obsidian]]"
+  - "[[Claude Code]]"
+  - "[[AI Agents]]"
 tags:
-  - "clippings"
+  - clippings
+status: archive
 ---
 很多自媒体创作者每天大部分时间都在找选题、整理昨天没做完的事、刷一遍资讯看看今天有什么可以写。
 
@@ -252,3 +260,13 @@ Obsidian 本身完全免费，只有 API 调用会产生费用。
 ✅ **无供应商锁定**：即使 Obsidian 停止服务，你的数据依然可用
 
 感谢看到这里，如果觉得有帮助，欢迎点赞+转发！
+
+## Synthesis
+
+- [[Obsidian Claude Code daily operations]]
+
+## Related in vault
+
+- [[Clippings]]
+- [[AI Memory Systems]]
+- [[AGENTS]]
