@@ -10,6 +10,9 @@ tags:
 
 ## Clippings
 
+### Claude Code & Workflows
+
+- [[10 Claude Workflows That Save Me 10+ Hours a Week]]
 - [[Anatomy of the .claude folder]]
 - [[Claude + Obsidian The Memory Stack That Compounds]]
 - [[OpenAI vs Anthropic Skill-Creator]]
@@ -19,6 +22,13 @@ tags:
 - [[The Shorthand Guide to Everything Claude Code克勞德代碼速記指南]]
 - [[我用AI把碎片知识变成认知堡垒，效率提升30倍]]
 - [[如何让Obsidian + Claude Code帮你安排一切（附全网最完整使用教程）]]
+
+### Agent Skills & Self-Evolution
+
+- [[Thread by @Sumanth_077 - Memento-Skills self-evolving agents]]
+- [[Thread by @rohanpaul_ai - MetaClaw production agent adaptation]]
+- [[Thread by @GitHub_Daily - skills-best-practices guide]]
+- [[Jackywine Claudian Claude Code Obsidian 玩法指南]]
 
 ## Research drafts
 
@@ -35,3 +45,6 @@ tags:
 ## Notes
 
 - [[AI Memory Systems]]
+- [[Reusable prompt workflow patterns]]
+- [[Self-evolving agent skills]]
+- [[Experiment evaluation harness]]
